@@ -8,7 +8,6 @@
 - `sessionId` 持久化到浏览器 `localStorage`，重开页面可恢复同一会话
 - 服务端输出缓冲补发，重连后可看到断线期间输出
 - 移动端快捷键：`Ctrl`、`Esc`、`Tab`、方向键、`Enter`、`Bksp`
-- Docker Compose 部署
 
 ## 本地运行
 
@@ -25,33 +24,13 @@ npm start
 HOST=127.0.0.1 PORT=8099 npm start
 ```
 
-## Docker Compose
+公网访问可改为：
 
 ```bash
-cd /root/shell-web
-WEB_PORT=8099 docker compose up -d
+HOST=0.0.0.0 PORT=8099 npm start
 ```
 
-- 仅本机访问（默认）：
-
-```bash
-WEB_BIND=127.0.0.1 WEB_PORT=8080 docker compose up -d
-```
-
-- 公网访问：
-
-```bash
-WEB_BIND=0.0.0.0 WEB_PORT=8080 docker compose up -d
-```
-
-- 未设置 `WEB_BIND` 时默认 `127.0.0.1`（仅本机）
-- 未设置 `WEB_PORT` 时默认 `8080`
-- 注意：该项目默认无鉴权，直接暴露公网有安全风险，建议至少配合防火墙/IP 白名单或反向代理鉴权
-- 停止：
-
-```bash
-docker compose down
-```
+注意：该项目默认无鉴权，直接暴露公网有安全风险，建议至少配合防火墙/IP 白名单或反向代理鉴权。
 
 ## 关键验证示例
 
