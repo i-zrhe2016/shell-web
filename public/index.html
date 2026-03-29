@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <title>Shell Web</title>
+    <link rel="stylesheet" href="/vendor/xterm/css/xterm.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="status-block">
+          <span id="statusDot" class="status-dot"></span>
+          <span id="statusText">连接中...</span>
+        </div>
+        <div class="session-block">
+          <span id="sessionId" class="session-id"></span>
+          <button id="newSessionBtn" class="plain-btn" type="button">新会话</button>
+        </div>
+      </header>
+
+      <main id="terminalWrap" class="terminal-wrap"></main>
+
+      <section class="mobile-keys" aria-label="快捷键">
+        <button type="button" class="key-btn" data-key="ctrl">Ctrl</button>
+        <button type="button" class="key-btn" data-seq="\u001b">Esc</button>
+        <button type="button" class="key-btn" data-seq="\t">Tab</button>
+        <button type="button" class="key-btn" data-seq="\r">Enter</button>
+        <button type="button" class="key-btn" data-seq="\u007f">Bksp</button>
+        <button type="button" class="key-btn" data-seq="\u001b[A">↑</button>
+        <button type="button" class="key-btn" data-seq="\u001b[B">↓</button>
+        <button type="button" class="key-btn" data-seq="\u001b[D">←</button>
+        <button type="button" class="key-btn" data-seq="\u001b[C">→</button>
+      </section>
+    </div>
+
+    <script src="/vendor/xterm/xterm.js"></script>
+    <script src="/vendor/xterm-addon-fit/xterm-addon-fit.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
