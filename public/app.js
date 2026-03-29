@@ -16,10 +16,10 @@
     scrollback: 5000,
     allowProposedApi: false,
     theme: {
-      background: '#0d1a26',
-      foreground: '#e6edf3',
-      cursor: '#f7f9fb',
-      selectionBackground: '#2c4f73',
+      background: '#000000',
+      foreground: '#f2f2f2',
+      cursor: '#f2f2f2',
+      selectionBackground: '#2a2a2a',
     },
   });
   const fitAddon = new FitAddon.FitAddon();
@@ -31,7 +31,6 @@
   let socket = null;
   let reconnectTimer = null;
   let reconnectAttempts = 0;
-  let ctrlArmed = false;
   let currentSessionId = window.localStorage.getItem(STORAGE_KEY) || '';
 
   function setStatus(text, state) {
@@ -49,35 +48,6 @@
 
   function systemLine(text) {
     term.write(`\r\n${text}\r\n`);
-  }
-
-  function decodeEscapes(raw) {
-    if (!raw) {
-      return '';
-    }
-    return raw
-      .replace(/\\u([0-9a-fA-F]{4})/g, (_full, hex) => String.fromCharCode(Number.parseInt(hex, 16)))
-      .replace(/\\t/g, '\t')
-      .replace(/\\r/g, '\r')
-      .replace(/\\n/g, '\n');
-  }
-
-  function applyCtrlChord(input) {
-    if (input.length !== 1) {
-      return input;
-    }
-
-    const code = input.toUpperCase().charCodeAt(0);
-    if (code >= 65 && code <= 90) {
-      return String.fromCharCode(code - 64);
-    }
-    if (input === '[') {
-      return String.fromCharCode(27);
-    }
-    if (input === '?') {
-      return String.fromCharCode(127);
-    }
-    return input;
   }
 
   function wsUrl() {
@@ -174,14 +144,7 @@
   }
 
   term.onData((raw) => {
-    let data = raw;
-    if (ctrlArmed) {
-      data = applyCtrlChord(raw);
-      ctrlArmed = false;
-      document.querySelector('[data-key="ctrl"]').classList.remove('active');
-    }
-
-    sendPacket({ type: 'input', data });
+    sendPacket({ type: 'input', data: raw });
   });
 
   term.onResize(({ cols, rows }) => {
@@ -213,25 +176,6 @@
     }
 
     connect();
-  });
-
-  document.querySelectorAll('.key-btn').forEach((button) => {
-    button.addEventListener('click', () => {
-      const key = button.dataset.key;
-      if (key === 'ctrl') {
-        ctrlArmed = !ctrlArmed;
-        button.classList.toggle('active', ctrlArmed);
-        term.focus();
-        return;
-      }
-
-      const raw = button.dataset.seq;
-      const data = decodeEscapes(raw);
-      if (data) {
-        sendPacket({ type: 'input', data });
-        term.focus();
-      }
-    });
   });
 
   renderSessionId();

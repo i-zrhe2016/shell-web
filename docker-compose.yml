@@ -13,4 +13,4 @@ services:
       INIT_TIMEOUT_MS: 15000
       BUFFER_BYTES: 204800
     ports:
-      - "127.0.0.1:${WEB_PORT:-8080}:8080"
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"

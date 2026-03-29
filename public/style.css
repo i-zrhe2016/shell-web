@@ -1,12 +1,12 @@
 :root {
-  --bg: #071019;
-  --panel: #102334;
-  --panel-edge: #1f3f5b;
-  --text: #e6edf3;
-  --muted: #9bb0c3;
-  --ok: #4de38e;
-  --warn: #f3b244;
-  --danger: #f06d6d;
+  --bg: #000000;
+  --panel: #0a0a0a;
+  --panel-edge: #202020;
+  --text: #f2f2f2;
+  --muted: #8a8a8a;
+  --ok: #6bff9f;
+  --warn: #ffd76b;
+  --danger: #ff7b7b;
 }
 
 * {
@@ -18,31 +18,31 @@ body {
   margin: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(120% 120% at 50% 0%, #133048 0%, var(--bg) 55%);
+  background: var(--bg);
   color: var(--text);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 .app-shell {
   height: 100dvh;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
   padding-top: max(8px, env(safe-area-inset-top));
   padding-left: max(10px, env(safe-area-inset-left));
   padding-right: max(10px, env(safe-area-inset-right));
   padding-bottom: max(10px, env(safe-area-inset-bottom));
-  gap: 8px;
+  gap: 10px;
 }
 
 .topbar {
-  background: color-mix(in srgb, var(--panel) 86%, black 14%);
+  background: var(--panel);
   border: 1px solid var(--panel-edge);
-  border-radius: 12px;
-  padding: 8px 10px;
+  border-radius: 8px;
+  padding: 8px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .status-block {
@@ -53,21 +53,18 @@ body {
 }
 
 .status-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--warn);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--warn) 70%, black 30%);
 }
 
 .status-dot[data-state='connected'] {
   background: var(--ok);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--ok) 70%, black 30%);
 }
 
 .status-dot[data-state='disconnected'] {
   background: var(--danger);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--danger) 70%, black 30%);
 }
 
 .session-block {
@@ -85,53 +82,28 @@ body {
 
 .plain-btn {
   border: 1px solid var(--panel-edge);
-  background: #173449;
+  background: #121212;
   color: var(--text);
-  border-radius: 8px;
-  padding: 5px 8px;
+  border-radius: 6px;
+  padding: 5px 10px;
   font-size: 12px;
 }
 
 .plain-btn:active {
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 .terminal-wrap {
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--panel-edge);
-  background: #0b1724;
+  background: #000000;
   overflow: hidden;
   min-height: 0;
 }
 
 .terminal-wrap .xterm {
   height: 100%;
-  padding: 8px;
-}
-
-.mobile-keys {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.key-btn {
-  border: 1px solid #2c5879;
-  background: #1b3f5c;
-  color: var(--text);
-  border-radius: 8px;
-  height: 34px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.key-btn.active {
-  background: #2f7f63;
-  border-color: #49b58d;
-}
-
-.key-btn:active {
-  transform: translateY(1px);
+  padding: 10px;
 }
 
 @media (max-width: 420px) {
@@ -143,9 +115,5 @@ body {
   .session-block {
     width: 100%;
     justify-content: space-between;
-  }
-
-  .mobile-keys {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
