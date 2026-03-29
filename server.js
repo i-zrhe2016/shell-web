@@ -10,7 +10,7 @@ const { SessionManager } = require('./src/session-manager');
 
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number.parseInt(process.env.PORT || '8080', 10);
-const HEARTBEAT_MS = Number.parseInt(process.env.HEARTBEAT_MS || '30000', 10);
+const HEARTBEAT_MS = Number.parseInt(process.env.HEARTBEAT_MS || '10000', 10);
 const INIT_TIMEOUT_MS = Number.parseInt(process.env.INIT_TIMEOUT_MS || '15000', 10);
 const BUFFER_BYTES = Number.parseInt(process.env.BUFFER_BYTES || `${200 * 1024}`, 10);
 

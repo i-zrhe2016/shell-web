@@ -30,6 +30,12 @@ HOST=127.0.0.1 PORT=8099 npm start
 HOST=0.0.0.0 PORT=8099 npm start
 ```
 
+移动网络下如果频繁断开，可进一步缩短 WebSocket 心跳间隔：
+
+```bash
+HOST=0.0.0.0 PORT=8099 HEARTBEAT_MS=10000 npm start
+```
+
 注意：该项目默认无鉴权，直接暴露公网有安全风险，建议至少配合防火墙/IP 白名单或反向代理鉴权。
 
 ## 关键验证示例

@@ -1,5 +1,6 @@
 (() => {
   const STORAGE_KEY = 'shell-web:session-id';
+  const APP_PING_INTERVAL_MS = 10000;
 
   const statusDot = document.getElementById('statusDot');
   const statusText = document.getElementById('statusText');
@@ -32,6 +33,8 @@
   let reconnectTimer = null;
   let reconnectAttempts = 0;
   let currentSessionId = window.localStorage.getItem(STORAGE_KEY) || '';
+  let keepalive = null;
+  let suppressNextCloseReconnect = false;
 
   function setStatus(text, state) {
     statusText.textContent = text;
@@ -62,9 +65,41 @@
     socket.send(JSON.stringify(packet));
   }
 
+  function startKeepalive() {
+    if (typeof window.createClientKeepalive !== 'function') {
+      return;
+    }
+
+    if (!keepalive) {
+      keepalive = window.createClientKeepalive({
+        intervalMs: APP_PING_INTERVAL_MS,
+        send(packet) {
+          sendPacket(packet);
+        },
+      });
+    }
+
+    keepalive.start();
+  }
+
+  function stopKeepalive() {
+    if (!keepalive) {
+      return;
+    }
+    keepalive.stop();
+  }
+
   function syncSize() {
     fitAddon.fit();
     sendPacket({ type: 'resize', cols: term.cols, rows: term.rows });
+  }
+
+  function clearReconnectTimer() {
+    if (!reconnectTimer) {
+      return;
+    }
+    window.clearTimeout(reconnectTimer);
+    reconnectTimer = null;
   }
 
   function queueReconnect() {
@@ -116,11 +151,13 @@
       return;
     }
 
+    clearReconnectTimer();
     setStatus('连接中...', 'connecting');
     socket = new WebSocket(wsUrl());
 
     socket.addEventListener('open', () => {
       reconnectAttempts = 0;
+      startKeepalive();
       sendPacket({
         type: 'init',
         sessionId: currentSessionId,
@@ -134,7 +171,15 @@
     });
 
     socket.addEventListener('close', () => {
+      stopKeepalive();
       socket = null;
+
+      if (suppressNextCloseReconnect) {
+        suppressNextCloseReconnect = false;
+        connect();
+        return;
+      }
+
       queueReconnect();
     });
 
@@ -161,6 +206,25 @@
     });
   }
 
+  window.addEventListener('online', () => {
+    if (keepalive) {
+      keepalive.pingNow();
+    }
+    connect();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') {
+      return;
+    }
+
+    if (keepalive) {
+      keepalive.pingNow();
+    }
+    connect();
+    window.setTimeout(syncSize, 50);
+  });
+
   terminalWrap.addEventListener('click', () => {
     term.focus();
   });
@@ -172,7 +236,9 @@
     systemLine('[new session requested]');
 
     if (socket) {
+      suppressNextCloseReconnect = true;
       socket.close();
+      return;
     }
 
     connect();
